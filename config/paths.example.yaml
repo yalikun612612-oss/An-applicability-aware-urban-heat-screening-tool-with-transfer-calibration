@@ -1,0 +1,95 @@
+# Copy this file to config/paths.yaml and replace every <...> placeholder with a local path.
+# All scripts read their inputs and outputs through this file (src/00_common/data_access.py, src/00_common/repo_config.py).
+# Relative paths are relative to rebuild_root. Entries marked NOT PUBLIC point to data that are not distributed with this
+# repository (raw third-party downloads, the original rater exports, and the Landsat archive of a separate unpublished study).
+# tests/test_reproduce_key_numbers.py reads only the files in data/ and needs no configuration.
+project_root: "<PROJECT_ROOT>"
+rebuild_root: "<REBUILD_ROOT>"   # folder with 01_Shared/, 03_Results/ (analysis outputs)
+v1_package_root: "<PROJECT_ROOT>/Submission_Package"   # first-submission analysis package (raw + intermediate data; NOT PUBLIC)
+supplementary_root: "<PROJECT_ROOT>/Supplementary_Analysis"   # supplementary package (OSM processing; NOT PUBLIC)
+blocked_dirname: "<BLOCKED_DIRNAME>"   # folder name that data_access refuses to read (D-36, D-37)
+
+shared:                       # 01_Shared/data (verified copies)
+  analysis_table: "01_Shared/data/analysis_table_r1.parquet"          # SHARED-ANALYSIS-TABLE-R1 (built by S01-0.4; superseded by r2)
+  analysis_table_r2: "01_Shared/data/analysis_table_r2.parquet"       # SHARED-ANALYSIS-TABLE-R2 (built by S02-A; main table from S02 on)
+  grid_gpkg: "01_Shared/data/grid/gba_grid_1km.gpkg"                  # GRID-1KM
+  grid_lookup_native: "01_Shared/data/grid/grid_lookup_native.parquet"  # GRID-NATIVE-LOOKUP
+  model_table: "01_Shared/data/predictors/model_data_mechanism_2018_2022.parquet"  # MODEL-TABLE (CONDITIONAL)
+  heat_mechanism: "01_Shared/data/targets/grid_mechanism_heat_2018_2022.parquet"   # TGT-DAYHEAT / TGT-NIGHTHEAT
+  cmpfreq_pooled: "01_Shared/data/targets/03_spatial_pooled_2018_2022_compfreq.parquet"  # TGT-CMPFREQ-Q2P20
+  thresholds_q2: "01_Shared/data/targets/03_Q0_Q3_city_DOY_thresholds.parquet"     # TGT-THRESH-Q2
+  osm_constraints: "01_Shared/data/capacity/osm_grid_constraints.parquet"           # CAP-OSM
+  folds_20km: "01_Shared/data/folds/folds_block20km.parquet"          # R1-FOLDS-20KM
+  folds_10km: "01_Shared/data/folds/folds_block10km.parquet"          # R1-FOLDS-10KM
+  grid_year_heat: "01_Shared/data/panels/grid_year_heat_2013_2024.parquet"          # PANEL-GRIDYEAR-HEAT
+  asset_registry: "01_Shared/ASSET_REGISTRY.csv"
+
+registry:                     # absolute, read-only (ASSET_REGISTRY.csv)
+  native_daily_dir: "<PROJECT_ROOT>/Submission_Package/3_Anaylysis_Results/compfreq_final_rescue_redefinition/02_native_grid_daily"  # TGT-NATIVE-DAILY
+  worldcover: "<PROJECT_ROOT>/Submission_Package/0_Raw_Data/WorldCover_2021/WorldCover_2021_all.parquet"  # RAW-WORLDCOVER
+  modis_aqua: "<PROJECT_ROOT>/Submission_Package/0_Raw_Data/MODIS_Aqua_LST/MODIS_Aqua_LST_all.parquet"   # RAW-MODIS-AQUA
+  modis_terra_dir: "<PROJECT_ROOT>/Submission_Package/0_Raw_Data/MODIS_Terra_LST"                        # RAW-MODIS-TERRA
+  modis_ndvi_evi: "<PROJECT_ROOT>/Submission_Package/0_Raw_Data/MODIS_NDVI_EVI/MODIS_NDVI_EVI_all.parquet"  # RAW-MODIS-NDVI (NEEDS_AUDIT; audited in S01-E2)
+  era5_city_year: "<PROJECT_ROOT>/Submission_Package/0_Raw_Data/ERA5_Land/ERA5_Land_all.parquet"        # RAW-ERA5 (background only, never a predictor)
+  dw_landcover: "<PROJECT_ROOT>/Supplementary_Analysis/data/processed/grid_year_landcover_2016_2024.parquet"  # PANEL-DW-LANDCOVER
+  s2_vegetation: "<PROJECT_ROOT>/Supplementary_Analysis/data/processed/grid_year_vegetation_2017_2024.parquet"  # PANEL-S2-VEG
+  osm_geofabrik_gpkg: "<PROJECT_ROOT>/Supplementary_Analysis/data/raw/land_constraints/osm/geofabrik_gpkg/guangdong.gpkg"  # RAW-OSM-GEOFABRIK
+  osm_process_script: "<PROJECT_ROOT>/Supplementary_Analysis/scripts/osm/02_process_osm_land_constraints.py"
+  r1_oof_mainfold: "<PROJECT_ROOT>/Submission_Package/3_Anaylysis_Results/revision_r1/01_reanalysis/oof_mainfold_final.parquet"  # R1-OOF-MAINFOLD
+  r1_appdomain: "<PROJECT_ROOT>/Submission_Package/3_Anaylysis_Results/revision_r1/01_reanalysis/appdomain_grid_r1.parquet"  # R1-APPDOMAIN-28
+  r1_appdomain_models: "<PROJECT_ROOT>/Submission_Package/3_Anaylysis_Results/revision_r1/01_reanalysis/checkpoints/appdomain_models.pkl"  # R1-APPDOMAIN-MODELS (per-city A5 domain models)
+  r1_results_dir: "<PROJECT_ROOT>/Submission_Package/3_Anaylysis_Results/revision_r1/01_reanalysis"  # Step1 Part A/B tables (read-only)
+  r1_code_dir: "<PROJECT_ROOT>/Submission_Package/1_Analysis_Codes/17_revision_r1/01_reanalysis"  # Step1 code (read-only; copied into S02 code dir)
+  r1_b1_priority: "<PROJECT_ROOT>/Submission_Package/3_Anaylysis_Results/revision_r1/01_reanalysis/B1_priority_grid.parquet"  # R1-B1-PRIORITY
+
+s01:                          # S01 outputs used as S02 inputs (registered in ASSET_REGISTRY by S02)
+  q2_dayheat_nightheat: "03_Results/S01_foundation_scoping/data/S01_dayheat_nightheat_q2.parquet"  # S01-Q2-DAYNIGHT
+  osm_capacity_dedup: "03_Results/S01_foundation_scoping/data/S01_osm_capacity_dedup.parquet"      # S01-OSM-DEDUP
+  capacity_tiers: "03_Results/S01_foundation_scoping/tables/S01_capacity_tiers.csv"               # S01 E1 (manuscript envelope / OSM original by city)
+  dw_signal_conversion: "03_Results/S01_foundation_scoping/tables/S01_E2_conversion_to_worldcover.csv"  # S01 E2 conversion (DW/NDVI -> WorldCover)
+  backtest_power: "03_Results/S01_foundation_scoping/tables/S01_backtest_power.csv"
+
+s02:                          # S02 outputs re-read by later S02 steps
+  era5land_daily: "03_Results/S02_foundation_update/data/S02_era5land_daily.parquet"            # ERA5-Land background air temperature (read_unrestricted only; never a predictor)
+  era5land_grid_lookup: "03_Results/S02_foundation_update/data/S02_era5land_grid_lookup.parquet"
+  priority_grid: "03_Results/S02_foundation_update/data/S02_priority_grid.parquet"              # S02-PRIORITY-GRID (S02 C.2 D-main priority)
+  cmpfreq_ipw: "03_Results/S02_foundation_update/data/S02_cmpfreq_ipw.parquet"                  # S02-CMPFREQ-IPW (99th percentile truncation)
+  annotation_key: "03_Results/S02_foundation_update/data/annotation/S02_annotation_key.csv"     # S02-ANNOTATION-KEY
+  annotation_imagery_dates: "03_Results/S02_foundation_update/data/annotation/S02_annotation_imagery_dates.csv"  # S02-ANNOTATION-DATES
+  wayback_selection: "03_Results/S02_foundation_update/tables/S02_wayback_selection.csv"
+  annotation_sampling: "03_Results/S02_foundation_update/tables/S02_annotation_sampling.csv"
+
+s04r:                         # S04R-1 inputs
+  manual_v2: "00_Admin/missions/城市开放地面影像判读说明书_v2.2.md"   # D-42: v2.2 is the version used by the pages
+  manual_v2_1: "00_Admin/missions/城市开放地面影像判读说明书_v2.1.md"   # D-41 (file modified after registration; see S04R_MANIFEST)
+  manual_v2_0: "00_Admin/missions/城市开放地面影像判读说明书_v2.md"   # D-39: v2.0 (superseded by v2.1; kept unchanged)
+  rater_export_M1: "<NOT_PUBLIC_RATER_EXPORT_M1_CSV>"   # original S04R export (public anonymised version: data/annotation_S04R_anonymized.csv)
+  rater_export_M2: "<NOT_PUBLIC_RATER_EXPORT_M2_CSV>"
+
+s03:
+  reason_codes_grid: "03_Results/S03_transfer_screening/data/S03_reason_codes_grid.parquet"     # S03-REASON-CODES
+
+external:                     # Landsat archive of a separate unpublished study (D-02: validation only; NOT PUBLIC)
+  eb_landsat_raw_dir: "<NOT_PUBLIC_LANDSAT_RAW_DIR>"
+  eb_landsat_processed_dir: "<NOT_PUBLIC_LANDSAT_PROCESSED_DIR>"
+  eb_landsat_inventory_file: "<NOT_PUBLIC_SCENE_INVENTORY_CSV>"
+  eb_landsat_raw_pattern: "<NOT_PUBLIC_RAW_FILE_PATTERN_WITH_{year}>"
+
+outputs:
+  s01_results: "03_Results/S01_foundation_scoping"
+  s01_log: "07_Logs/S01_run_log.csv"
+  s02_results: "03_Results/S02_foundation_update"
+  s02_log: "07_Logs/S02_run_log.csv"
+  s03_results: "03_Results/S03_transfer_screening"
+  s03_log: "07_Logs/S03_run_log.csv"
+  s04_results: "03_Results/S04_annotation_eval"
+  s04_log: "07_Logs/S04_run_log.csv"
+  s04r_results: "03_Results/S04R_annotation_v2"
+  s04r_log: "07_Logs/S04R_run_log.csv"
+  s06l_results: "03_Results/S06L_final_assets"
+  s06l_log: "03_Results/S06L_final_assets/logs/S06L_run_log.csv"   # S06L task book: logs/ inside the stage folder
+
+
+gee_project: "<YOUR_GEE_CLOUD_PROJECT>"   # Google Earth Engine cloud project (export scripts only)
+
+seed: 20260719

@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite it as below."
+title: "An applicability-aware urban heat screening tool with transfer calibration for the Guangdong-Hong Kong-Macao Greater Bay Area: code and data"
+version: 1.0.0
+date-released: "2026-12-11"
+license: MIT
+repository-code: "https://github.com/yalikun612612-oss/An-applicability-aware-urban-heat-screening-tool-with-transfer-calibration"
+authors:
+  - family-names: Tuerhong
+    given-names: Yalikun
+  - family-names: Huang
+    given-names: Lizan
+  - family-names: Duan
+    given-names: Zhicheng

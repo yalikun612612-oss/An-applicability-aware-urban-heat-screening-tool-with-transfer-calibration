@@ -1,0 +1,12 @@
+config/paths.yaml
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.pytest_cache/
+.ipynb_checkpoints/
+*.tmp
+*.log
+~$*
+.DS_Store
+Thumbs.db
